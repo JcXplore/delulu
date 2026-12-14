@@ -1,0 +1,49 @@
+# delulu rewrite template
+
+Fill this in from the goal plus every answer. Use these exact headings, in this order:
+
+```markdown
+# Goal
+One sentence: what to make or do, stated at the current level.
+# Dream outcome
+What absurd success looks like, in concrete terms.
+# Context
+Facts, files, audience and past attempts Claude should know.
+# Constraints
+Limits on time, budget and tools, and what it must not do.
+# Definition of done
+Checkable criteria: how anyone can tell it worked.
+# Output
+The format, length and tone of what comes back.
+# Moonshot            (delusional and unhinged only)
+One idea the user would never have asked for that makes it 10x (or 100x).
+# How to work
+The fixed loop text below.
+# First move today
+The single smallest step to take right now.
+```
+
+## Section rules
+
+- Leave out a section with nothing in it, **except** Goal, How to work and First move
+  today, which are always there.
+- **Moonshot** appears only at the `delusional` and `unhinged` levels.
+- **How to work** is the same at every level. Translate it only into the language of the goal:
+
+  > Plan first and show me the plan. Build in small steps. After each step,
+  > check it against the Definition of done and fix anything that fails
+  > before moving on. Ask me if you're blocked.
+
+  If there is no Definition of done section, the second sentence of the check refers to the
+  Goal instead: "check it against the Goal and fix anything that falls short".
+- Write the prompt in the first person, as the user talking to Claude ("I have…", "Show me…").
+- Mark any fact the user did not give with `[assumed]`.
+
+## Levels
+
+| Level | Behaviour |
+|---|---|
+| `sane` | Faithful rewrite. It only fills gaps. |
+| `bold` | Adds one stretch outcome beyond the stated goal. |
+| `delusional` (default) | Restates the goal as its 10x version. It adds a **Moonshot** section and keeps a **First move today** so the prompt still says where to start. |
+| `unhinged` | A 100x framing, with a rule-breaking, category-defining outcome. |

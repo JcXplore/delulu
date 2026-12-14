@@ -55,7 +55,8 @@ every answer. Print it as:
 
 Level: <level>
 
-followed by the prompt in **one** fenced `markdown` block. Keep any words outside the block to a minimum.
+followed by the prompt in **one** block fenced with four backticks (````markdown),
+so code fences inside the prompt don't close it early. Keep any words outside the block to a minimum.
 
 ## 5. Buttons
 
@@ -78,14 +79,17 @@ rewrite at the same level, and show the buttons again.
 
 ## If buttons are unavailable
 
-If AskUserQuestion is disabled or fails, keep the same flow in plain text:
+If AskUserQuestion is disabled or fails (you'll know from step 3, or from the tool list), keep
+the same flow in plain text:
 
 - **Step 3:** ask the same questions as a numbered list, with lettered options
   (the last one still ending in ` (delulu)`), and say "Reply with letters, like
   1b 2c, or your own words." Then stop and wait. Never answer them yourself or
   fill the gaps with `[assumed]` instead of asking.
-- **Step 5:** after the rewrite, list the same four choices as text, in order:
-  `Run it`, `More delusional`, `Tone it down`, `Just the prompt`. Then stop and wait.
+- **Step 5:** in the same reply as the rewrite, right after the prompt block, list
+  the same four choices as text, in order: `Run it`, `More delusional`,
+  `Tone it down`, `Just the prompt`. Don't try the tool first and don't split them into a
+  second message. Then stop and wait.
 
 ## Rules
 

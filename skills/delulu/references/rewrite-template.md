@@ -4,7 +4,7 @@ Fill this in from the goal plus every answer. Use these exact headings, in this 
 
 ```markdown
 # Goal
-One sentence: what to make or do, stated at the current level.
+One sentence: what to make or do, stated at the current level (see the safety note below).
 # Dream outcome
 What absurd success looks like, in concrete terms.
 # Context
@@ -40,6 +40,10 @@ The single smallest step to take right now.
 - Mark any fact the user did not give with `[assumed]`.
 
 ## Levels
+
+**Ambition is never risk.** At every level, health, money and legal goals keep
+their realistic limits: the numbers, pace and risk never grow, only scope and
+quality do. The full rule is in SKILL.md.
 
 | Level | Behaviour |
 |---|---|

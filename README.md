@@ -13,6 +13,9 @@ write any of it.
 
 ## Install
 
+Requires Node.js on your PATH: the `delulu:` prefix runs a small Node hook. Without
+Node, `/delulu` still works, but every prompt shows a hook error.
+
 ```bash
 claude plugin marketplace add <github-user>/delulu
 ```

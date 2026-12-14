@@ -74,3 +74,16 @@ test('safety rule covers the (delulu) options too', () => {
   assert.match(body, /applies to the `\(delulu\)` options too/);
   assert.match(body, /never a faster pace, a bigger number or less safety/);
 });
+test('template level rules point to the safety rule', () => {
+  assert.ok(template.includes('Ambition is never risk'));
+});
+test('framework delulu examples never drop limits', () => {
+  assert.doesNotMatch(framework, /No limits/i);
+});
+test('rewrite uses a four-backtick fence so code inside survives', () => {
+  assert.ok(body.includes('````markdown'));
+});
+test('text fallback lists the choices in the same reply as the rewrite', () => {
+  const fb = body.slice(body.indexOf('## If buttons are unavailable'));
+  assert.match(fb, /in the same reply as the rewrite/i);
+});

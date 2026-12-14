@@ -18,3 +18,8 @@ test('marketplace lists delulu from repo root', () => {
   assert.equal(m.name, 'delulu');
   assert.deepEqual(m.plugins.map(x => [x.name, x.source]), [['delulu', './']]);
 });
+
+test('README states the Node.js requirement', () => {
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  assert.match(readme, /Requires Node\.js/);
+});

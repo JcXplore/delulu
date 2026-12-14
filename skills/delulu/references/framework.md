@@ -23,7 +23,7 @@ The **last** option is always the delusional one and ends in ` (delulu)`.
 
 ## 4. Constraints
 **Ask:** What are the limits: time, budget, tools, things it must not do?
-- Example options: `Tight: this week` · `Normal: a month` · `No limits (delulu)`
+- Example options: `Tight: this week` · `Normal: a month` · `Built to scale (delulu)`
 
 ## 5. Definition of done
 **Ask:** How will you know it worked?

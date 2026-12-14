@@ -24,8 +24,7 @@ claude plugin marketplace add JcXplore/delulu
 claude plugin install delulu@delulu
 ```
 
-To try a local checkout
-without installing it:
+To try a local checkout without installing it:
 
 ```bash
 claude --plugin-dir /path/to/delulu

@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "description": "Delusional prompt upgrader: asks sharp questions as buttons, then rewrites your goal into a top-1% prompt.",
   "author": {
-    "name": "delulu contributors"
+    "name": "JcXplore",
+    "url": "https://github.com/JcXplore"
   },
   "license": "MIT",
   "keywords": ["prompt", "prompt-engineering", "goals", "questions"],

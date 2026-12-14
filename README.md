@@ -17,14 +17,14 @@ Requires Node.js on your PATH: the `delulu:` prefix runs a small Node hook. With
 Node, `/delulu` still works, but every prompt shows a hook error.
 
 ```bash
-claude plugin marketplace add <github-user>/delulu
+claude plugin marketplace add JcXplore/delulu
 ```
 
 ```bash
 claude plugin install delulu@delulu
 ```
 
-Replace `<github-user>` with the GitHub account that hosts this repo. To try a local checkout
+To try a local checkout
 without installing it:
 
 ```bash
@@ -79,7 +79,6 @@ check each step against the Definition of done, and fix anything that fails befo
 - **Questions:** edit `skills/delulu/references/framework.md`. Keep the `## N. <Dimension>`
   format, and swap in any method you like.
 - **Rewrite shape:** edit `skills/delulu/references/rewrite-template.md`.
-- **Author:** set your name in `.claude-plugin/plugin.json` and `marketplace.json`.
 
 ## Develop
 

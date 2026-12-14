@@ -3,7 +3,8 @@
   "name": "delulu",
   "description": "Delusional prompt upgrader for Claude Code. Delulu is the solulu.",
   "owner": {
-    "name": "delulu contributors"
+    "name": "JcXplore",
+    "url": "https://github.com/JcXplore"
   },
   "plugins": [
     {

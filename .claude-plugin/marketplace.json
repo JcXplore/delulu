@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "delulu",
+  "description": "Delusional prompt upgrader for Claude Code. Delulu is the solulu.",
+  "owner": {
+    "name": "delulu contributors"
+  },
+  "plugins": [
+    {
+      "name": "delulu",
+      "description": "Asks sharp questions as buttons, then rewrites your goal into a top-1% prompt you can run, inflate or tone down.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

@@ -63,3 +63,14 @@ test('framework has six dimensions in order', () => {
 test('template headings in order', () => {
   assert.deepEqual(h1InFence(template), ['Goal', 'Dream outcome', 'Context', 'Constraints', 'Definition of done', 'Output', 'Moonshot', 'How to work', 'First move today']);
 });
+test('text fallback when buttons are unavailable', () => {
+  const fb = body.slice(body.indexOf('## If buttons are unavailable'));
+  assert.ok(body.includes('## If buttons are unavailable'));
+  assert.match(fb, /ask the same questions as a numbered list/i);
+  assert.match(fb, /never answer them yourself/i);
+  for (const l of ['`Run it`', '`More delusional`', '`Tone it down`', '`Just the prompt`']) assert.ok(fb.includes(l), l);
+});
+test('safety rule covers the (delulu) options too', () => {
+  assert.match(body, /applies to the `\(delulu\)` options too/);
+  assert.match(body, /never a faster pace, a bigger number or less safety/);
+});

@@ -76,12 +76,25 @@ exactly these options, in this order:
 If the user types their own text ("Other"), treat it as edit notes: apply them,
 rewrite at the same level, and show the buttons again.
 
+## If buttons are unavailable
+
+If AskUserQuestion is disabled or fails, keep the same flow in plain text:
+
+- **Step 3:** ask the same questions as a numbered list, with lettered options
+  (the last one still ending in ` (delulu)`), and say "Reply with letters, like
+  1b 2c, or your own words." Then stop and wait. Never answer them yourself or
+  fill the gaps with `[assumed]` instead of asking.
+- **Step 5:** after the rewrite, list the same four choices as text, in order:
+  `Run it`, `More delusional`, `Tone it down`, `Just the prompt`. Then stop and wait.
+
 ## Rules
 
 - **Ambition is never risk.** Inflate scope, reach, quality and speed of
   learning. Never inflate danger to body, health, money, the law or other
   people. A health, money or legal goal keeps its realistic constraints at
-  every level.
+  every level. This applies to the `(delulu)` options too: in a health, money
+  or legal goal, the delusional option is bigger in scope or quality, but
+  never a faster pace, a bigger number or less safety than the user asked for.
 - Mark any fact the user did not give with `[assumed]`. Never state it as true.
 - Reply, ask and rewrite in the language of the user's goal.
 - Don't start the task itself before the user clicks `Run it`.

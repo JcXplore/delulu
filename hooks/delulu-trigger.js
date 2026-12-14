@@ -7,7 +7,7 @@ const PREFIX = /^delulu:\s*/i;
 function respond(raw) {
   let data;
   try {
-    data = JSON.parse(String(raw).replace(/^﻿/, ''));
+    data = JSON.parse(String(raw).replace(/^\uFEFF/, ''));
   } catch {
     return null;
   }
@@ -15,7 +15,7 @@ function respond(raw) {
   if (!PREFIX.test(prompt)) return null;
   const goal = prompt.replace(PREFIX, '').trim();
   const additionalContext = goal
-    ? `Use the delulu skill on this goal: "${goal}"`
+    ? `Use the delulu skill on this goal: ${JSON.stringify(goal)}`
     : 'Use the delulu skill: no goal was given.';
   return JSON.stringify({ hookSpecificOutput: { hookEventName: 'UserPromptSubmit', additionalContext } });
 }

@@ -35,7 +35,8 @@ claude --plugin-dir /path/to/delulu
 | You type | What happens |
 |---|---|
 | `/delulu make a website for my bakery` | Asks up to 4 questions, then rewrites at the `delusional` level |
-| `/delulu bold make a website for my bakery` | Same, starting at the `bold` level |
+| `/delulu bold: make a website for my bakery` | Same, starting at the `bold` level (`[bold]` and `BOLD:` work too) |
+| `/delulu bold colors for my logo` | No marker, so "bold" stays part of the goal |
 | `delulu: make a website for my bakery` | Same as `/delulu`, triggered by the prefix |
 | `/delulu` | Asks "What's the goal?" |
 
@@ -63,15 +64,20 @@ Type your own text instead of clicking, and delulu treats it as edit notes.
 | `unhinged` | A 100x, category-defining framing |
 
 **Ambition is never risk.** Health, money and legal goals keep their realistic limits at every
-level, and that applies to the `(delulu)` options too. Facts you didn't give are marked `[assumed]`.
+level, and that applies to the `(delulu)` options too. Your files, private data and accounts are
+protected the same way: nothing widens access beyond the folders you name, and any prompt that
+changes files requires a backup and your confirmation first. Facts you didn't give are marked
+`[assumed]`.
 
 ## What a rewrite contains
 
 `Goal` · `Dream outcome` · `Context` · `Constraints` · `Definition of done` · `Output` ·
 `Moonshot` · `How to work` · `First move today`
 
-**How to work** is always included. It tells Claude to plan first, build in small steps,
+**How to work** is always included. It tells Claude to write a short plan and carry it out,
 check each step against the Definition of done, and fix anything that fails before moving on.
+It stops to ask only when it's blocked, needs a fact only you have, or is about to change files,
+spend money or share anything private. **Run it** asks you to fill any `[placeholder]` first.
 
 ## Customize
 
@@ -90,11 +96,11 @@ claude plugin validate .
 ```
 
 ```bash
-claude plugin eval . --runs 2 --ablation none
+claude plugin eval . --runs 2 --ablation none --disallow-tools AskUserQuestion
 ```
 
 `npm test` checks the structure (manifests, skill rules, the prefix hook), and `claude plugin eval`
-checks behaviour (5 cases). Evals run headless, where buttons are unavailable, so they check the
+checks behaviour (8 cases). Evals run headless, where buttons are unavailable, so they check the
 skill's text fallback for questions and choices.
 
 ## License

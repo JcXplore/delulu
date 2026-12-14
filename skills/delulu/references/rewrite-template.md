@@ -20,7 +20,7 @@ One idea the user would never have asked for that makes it 10x (or 100x).
 # How to work
 The fixed loop text below.
 # First move today
-The single smallest step to take right now.
+The first concrete step: something you can do right now without asking me.
 ```
 
 ## Section rules
@@ -30,13 +30,20 @@ The single smallest step to take right now.
 - **Moonshot** appears only at the `delusional` and `unhinged` levels.
 - **How to work** is the same at every level. Translate it only into the language of the goal:
 
-  > Plan first and show me the plan. Build in small steps. After each step,
-  > check it against the Definition of done and fix anything that fails
-  > before moving on. Ask me if you're blocked.
+  > Write a short plan, then carry it out without waiting for me. Build in small steps.
+  > After each step, check it against the Definition of done and fix anything that fails
+  > before moving on. Stop and ask me only if you're blocked, need a fact only I have,
+  > or are about to change files, spend money or share anything private.
 
   If there is no Definition of done section, the second sentence of the check refers to the
   Goal instead: "check it against the Goal and fix anything that falls short".
 - Write the prompt in the first person, as the user talking to Claude ("I have…", "Show me…").
+- **First move today** must be something Claude can do immediately from what the prompt
+  already says, such as a draft, an outline or a read-only look at the named files.
+  Write it as something you can do right now without asking me. Never "ask me for…".
+- If the goal changes, moves or deletes files, Constraints must say: "First back up
+  every file you will touch, then show me the exact list of changes and
+  wait for my yes before changing anything." Never widen the scope beyond the folders I named.
 - Mark any fact the user did not give with `[assumed]`.
 
 ## Levels

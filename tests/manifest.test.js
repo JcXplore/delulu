@@ -8,7 +8,7 @@ const readJson = rel => JSON.parse(fs.readFileSync(path.join(__dirname, '..', re
 test('plugin.json identifies delulu', () => {
   const p = readJson('.claude-plugin/plugin.json');
   assert.equal(p.name, 'delulu');
-  assert.equal(p.version, '0.1.0');
+  assert.equal(p.version, '0.2.0');
   assert.equal(p.hooks, './hooks/hooks.json');
   assert.match(p.description, /question/i);
 });

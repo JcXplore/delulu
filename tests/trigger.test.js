@@ -28,3 +28,15 @@ test('CLI prints context for a delulu prompt', () => {
   assert.equal(r.status, 0);
   assert.ok(JSON.parse(r.stdout.toString()).hookSpecificOutput.additionalContext.includes('run a marathon'));
 });
+
+test('9: quotes in the goal are escaped', () => {
+  const ctx = out('delulu: write a "viral" post').hookSpecificOutput.additionalContext;
+  assert.ok(ctx.includes('"write a \\"viral\\" post"'), ctx);
+});
+test('9: hook command is silent when node is missing', () => {
+  const cmd = require('../hooks/hooks.json').hooks.UserPromptSubmit[0].hooks[0].command;
+  assert.match(cmd, /command -v node/);
+  const r = spawnSync('/bin/sh', ['-c', cmd.replace('${CLAUDE_PLUGIN_ROOT}', path.join(__dirname, '..'))],
+    { input: '{"prompt":"hi"}', env: { PATH: '/nonexistent' } });
+  assert.equal(r.status, 0); assert.equal(r.stderr.toString(), '');
+});

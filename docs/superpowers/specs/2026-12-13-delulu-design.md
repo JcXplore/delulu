@@ -52,13 +52,23 @@ is `delusional`.
 | `delusional` (default) | Restates the goal as its 10x version. It adds a **Moonshot** section and keeps a **First move today** so the prompt still says where to start. |
 | `unhinged` | Only reached with `More delusional` from `delusional`. A 100x framing, with a rule-breaking, category-defining outcome. Pressing `More delusional` here keeps `unhinged` and says "already maxed". |
 
-`/delulu sane <goal>` (also `bold`, `delusional`, `unhinged`) sets the
-starting level when the first word is a level name.
+A level is set only by an explicit marker at the start, in any capitalization:
+`/delulu bold: <goal>` or `/delulu [bold] <goal>`. A bare first word is always
+part of the goal, so `/delulu bold colors for my logo` keeps "bold colors".
+*(Revised 2026-12-14: a bare level word used to set the level and was eaten from goals.)*
 
 **Ambition is never risk.** Inflate scope, reach, quality and speed of
 learning. Never inflate danger to body, health, money, the law or other
-people. A health, money or legal goal keeps its realistic constraints at every
-level. Facts the user did not give are marked `[assumed]` and never stated as true.
+people, and never inflate the risk of data loss, privacy or security harm. A health,
+money or legal goal keeps its realistic constraints at every level, and so do the
+`(delulu)` options.
+
+**Files, private data and accounts.** No option or rewrite widens access beyond the
+folders, files, accounts or data the user named. A prompt that changes, moves or deletes
+files requires a backup first and the user's confirmation of the exact change list.
+
+Facts the user did not give are marked `[assumed]` and never stated as true; a final
+check before printing makes sure every guessed fact is marked.
 
 ## Question framework (`references/framework.md`)
 
@@ -88,9 +98,15 @@ A section with nothing in it is left out, except Goal, How to work and First mov
 **How to work** is the same at every level, adapted only to the language of the
 goal. It turns a single answer into a loop where Claude checks and fixes its own work:
 
-> Plan first and show me the plan. Build in small steps. After each step,
-> check it against the Definition of done and fix anything that fails
-> before moving on. Ask me if you're blocked.
+> Write a short plan, then carry it out without waiting for me. Build in small steps.
+> After each step, check it against the Definition of done and fix anything that fails
+> before moving on. Stop and ask me only if you're blocked, need a fact only I have,
+> or are about to change files, spend money or share anything private.
+
+*(Revised 2026-12-14: "show me the plan" made every `Run it` stop for confirmation.)*
+**First move today** is something Claude can do right away without asking. `Run it`
+first asks for any unfilled `[placeholder]`, then runs. Typed text at `What now?` that
+asks to run applies its edits and runs.
 
 When the goal has no Definition of done, the second sentence of the check refers to the Goal instead.
 The rewrite uses the same language as the user's goal.

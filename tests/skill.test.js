@@ -29,7 +29,7 @@ const h1InFence = md => {
 
 test('frontmatter', () => {
   assert.equal(fm.name, 'delulu');
-  assert.equal(fm['argument-hint'], '"[sane|bold|delusional|unhinged] <goal or prompt>"');
+  assert.equal(fm['argument-hint'], '"<goal or prompt>, optionally after a level marker like bold: or [bold]"');
   assert.match(fm.description, /delulu/); assert.match(fm.description, /prompt/i);
 });
 test('buttons in exact order', () => {
@@ -86,4 +86,42 @@ test('rewrite uses a four-backtick fence so code inside survives', () => {
 test('text fallback lists the choices in the same reply as the rewrite', () => {
   const fb = body.slice(body.indexOf('## If buttons are unavailable'));
   assert.match(fb, /in the same reply as the rewrite/i);
+});
+
+// --- Fixes from the ten-problem review ---
+test('1: safety rule covers files, privacy and security', () => {
+  for (const s of ['data loss', 'privacy', 'security']) assert.ok(body.includes(s), s);
+  assert.match(body, /changes, moves or deletes files[^\n]*\n?[^\n]*backup/i);
+  assert.match(body, /confirmation/i);
+  assert.match(body, /never widen[^\n]*\n?[^\n]*(folders|accounts|private data)/i);
+  assert.ok(template.includes('back up') && template.includes('wait for my yes'));
+});
+test('2+3: levels need an explicit marker, any case', () => {
+  for (const s of ['`bold:`', '`[bold]`']) assert.ok(body.includes(s), s);
+  assert.match(body, /any capitalization/i);
+  assert.match(body, /bare first word[^\n]*\n?[^\n]*part of the goal/i);
+});
+test('4: Run it checks placeholders and the first move needs no answer', () => {
+  assert.match(body, /unfilled placeholder/i);
+  assert.match(template, /something you can do right now without asking me/);
+  assert.doesNotMatch(template, /show me the plan/i);
+});
+test('5: description is narrow', () => {
+  for (const s of ['ask me questions first', 'make this prompt better', 'improve my prompt']) {
+    assert.ok(!fm.description.includes(s), s);
+  }
+  assert.match(fm.description, /Not for ordinary coding/);
+});
+test('6: final check that guesses are marked', () => {
+  assert.match(body, /Before printing, check every/);
+});
+test('7: step 3 does not say once', () => {
+  assert.doesNotMatch(body, /AskUserQuestion \*\*once\*\*/);
+});
+test('8: typed text that asks to run, runs', () => {
+  assert.match(body, /asks to run[^\n]*\n?[^\n]*apply[^\n]*\n?[^\n]*run/i);
+});
+test('text fallback repeats the prompt if the choices land in a separate message', () => {
+  const fb = body.slice(body.indexOf('## If buttons are unavailable'));
+  assert.match(fb, /separate message, repeat the `Level:` line and the prompt block/);
 });
